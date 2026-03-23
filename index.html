@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IELTS Lexicon Master • Advanced Vocabulary Workshop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(145deg, #f5f9ff 0%, #e6f0fa 100%);
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+            padding-bottom: 100px;
+        }
+
+        /* Fixed header */
+        .master-header {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 35, 55, 0.94);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 1100;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            border-bottom: 2px solid #ffcd7e;
+        }
+        .master-header h3 i { color: #ffd966; margin-right: 12px; }
+        .master-header a {
+            background: #ffb347;
+            color: #1e2f3a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .master-header a:hover { background: #ff9f1c; transform: scale(0.97); }
+
+        /* Icon tab bar */
+        .icon-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 30px 20px 20px;
+        }
+        .tab-icon {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #cfe3f0;
+        }
+        .tab-icon i { font-size: 1.4rem; color: #2c7da0; }
+        .tab-icon.active {
+            background: #1f6392;
+            color: white;
+            border-color: #ffcd7e;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+        .tab-icon.active i { color: #ffeaac; }
+        .tab-icon:hover { transform: translateY(-3px); background: #eaf4fc; }
+
+        .exercise-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 25px 40px;
+        }
+
+        .section-pane { display: none; animation: fade 0.25s ease; }
+        .section-pane.active-pane { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+
+        /* Sticky word bank (reusable) */
+        .sticky-wordbank {
+            position: sticky;
+            top: 85px;
+            background: #fff9e8;
+            border-radius: 48px;
+            padding: 18px 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            z-index: 90;
+            border: 2px solid #ffcd94;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+        .drag-word {
+            background: #1f6392;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: grab;
+            display: inline-block;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+        .drag-word:active { cursor: grabbing; }
+        .drag-word.disabled-word { display: none; }
+
+        /* MCQ styles */
+        .quiz-grid { display: flex; flex-direction: column; gap: 28px; }
+        .mcq-card, .cloze-item {
+            background: white;
+            border-radius: 32px;
+            padding: 20px 28px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border-left: 8px solid #ffb347;
+        }
+        .question-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 18px; }
+        .options { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+        .opt-btn {
+            background: #f0f4fa;
+            padding: 8px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #cbdde9;
+        }
+        .opt-btn.selected { background: #2c7da0; color: white; border-color: #2c7da0; }
+        .feedback-area {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .correct-feedback { border-left: 6px solid #2b9348; background: #e6f4ea; }
+        .wrong-feedback { border-left: 6px solid #e76f51; background: #ffe8e3; }
+
+        /* Matching & Completion rows */
+        .match-row, .completion-sentence {
+            background: white;
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+        .def-text, .sentence-text { flex: 2; font-weight: 500; }
+        .drop-zone {
+            background: #f0f4f9;
+            border: 2px dashed #8bb3c7;
+            border-radius: 40px;
+            padding: 8px 20px;
+            min-width: 170px;
+            text-align: center;
+            transition: 0.1s;
+            font-weight: 500;
+        }
+        .drop-zone.correct-dropped { background: #c7e9d0; border: 2px solid #2b9348; color: #1f5436; }
+        .score-badge {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #1e4663;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .explain-mini { font-size: 0.8rem; color: #2c3e4e; margin-top: 8px; background: #fef9e6; padding: 6px 12px; border-radius: 20px; }
+        i.fa, i.far { margin-right: 6px; }
+        footer-space { height: 60px; }
+        .illustration-icon { font-size: 2rem; margin-right: 12px; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+<div class="master-header">
+    <h3><i class="fas fa-brain"></i> IELTS LEXICON WORKSHOP</h3>
+    <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+</div>
+
+<div class="icon-tab-bar" id="tabBar">
+    <div class="tab-icon" data-tab="mcqDef"><i class="fas fa-check-circle"></i> MCQ Def</div>
+    <div class="tab-icon" data-tab="mcqCloze"><i class="fas fa-pen-fancy"></i> MCQ Fill</div>
+    <div class="tab-icon" data-tab="matching"><i class="fas fa-puzzle-piece"></i> Matching</div>
+    <div class="tab-icon" data-tab="comp1"><i class="fas fa-box-open"></i> Comp 1</div>
+    <div class="tab-icon" data-tab="comp2"><i class="fas fa-box-open"></i> Comp 2</div>
+    <div class="tab-icon" data-tab="comp3"><i class="fas fa-box-open"></i> Comp 3</div>
+    <div class="tab-icon" data-tab="comp4"><i class="fas fa-box-open"></i> Comp 4</div>
+</div>
+
+<div class="exercise-container" id="mainContainer"></div>
+<div style="height: 80px;"></div>
+
+<script>
+    // ======================== COMPLETE VOCABULARY DATA ========================
+    const vocabData = {
+        "immortal": { vi: "bất tử", ipa: "/ɪˈmɔːrtl/", synonyms: "everlasting, eternal, undying" },
+        "aging": { vi: "sự lão hóa", ipa: "/ˈeɪdʒɪŋ/", synonyms: "growing old, senescence, maturity" },
+        "thesis": { vi: "luận án, luận điểm", ipa: "/ˈθiːsɪs/", synonyms: "dissertation, argument, proposition" },
+        "defy": { vi: "thách thức, chống lại", ipa: "/dɪˈfaɪ/", synonyms: "resist, oppose, challenge" },
+        "feat": { vi: "kỳ tích, thành tựu", ipa: "/fiːt/", synonyms: "achievement, accomplishment, exploit" },
+        "rare": { vi: "hiếm", ipa: "/reər/", synonyms: "uncommon, scarce, infrequent" },
+        "entire": { vi: "toàn bộ", ipa: "/ɪnˈtaɪər/", synonyms: "whole, complete, total" },
+        "deteriorate": { vi: "xấu đi, suy giảm", ipa: "/dɪˈtɪriəreɪt/", synonyms: "worsen, decline, degenerate" },
+        "trait": { vi: "đặc điểm, tính trạng", ipa: "/treɪt/", synonyms: "characteristic, feature, quality" },
+        "previous": { vi: "trước đó", ipa: "/ˈpriːviəs/", synonyms: "prior, earlier, preceding" },
+        "estimate": { vi: "ước tính", ipa: "/ˈestɪmeɪt/", synonyms: "approximate, gauge, assess" },
+        "colony": { vi: "thuộc địa, bầy đàn", ipa: "/ˈkɒləni/", synonyms: "settlement, territory, community" },
+        "counterpart": { vi: "đối tác, bên tương ứng", ipa: "/ˈkaʊntərpɑːrt/", synonyms: "equivalent, match, parallel" },
+        "aggressive": { vi: "hung hăng, quyết liệt", ipa: "/əˈɡresɪv/", synonyms: "hostile, forceful, assertive" },
+        "harsh": { vi: "khắc nghiệt", ipa: "/hɑːrʃ/", synonyms: "severe, cruel, austere" },
+        "typical": { vi: "điển hình", ipa: "/ˈtɪpɪkl/", synonyms: "characteristic, standard, usual" },
+        "prey": { vi: "con mồi", ipa: "/preɪ/", synonyms: "victim, quarry, target" },
+        "clue": { vi: "manh mối", ipa: "/kluː/", synonyms: "hint, evidence, indication" }
+    };
+
+    // Helper: shuffle array
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function playSound(correct) {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        const now = audioCtx.currentTime;
+        if (correct) {
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+            osc.start();
+            osc.stop(now + 0.3);
+        } else {
+            osc.frequency.value = 440;
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+            osc.start();
+            osc.stop(now + 0.4);
+        }
+        setTimeout(() => audioCtx.close(), 500);
+    }
+
+    // ===================== 1) MCQ DEFINITIONS (15 questions) =====================
+    const defQuestionsRaw = [
+        { word: "immortal", correct: "living forever; never dying", distract: ["mortal", "temporary", "finite"] },
+        { word: "aging", correct: "the process of growing old", distract: ["rejuvenation", "youth", "infancy"] },
+        { word: "thesis", correct: "a long essay or dissertation", distract: ["summary", "abstract", "outline"] },
+        { word: "defy", correct: "to resist or challenge openly", distract: ["obey", "submit", "surrender"] },
+        { word: "feat", correct: "an achievement requiring great skill", distract: ["failure", "setback", "mistake"] },
+        { word: "rare", correct: "not occurring very often", distract: ["common", "frequent", "abundant"] },
+        { word: "entire", correct: "whole; complete", distract: ["partial", "incomplete", "fragmented"] },
+        { word: "deteriorate", correct: "to become progressively worse", distract: ["improve", "enhance", "repair"] },
+        { word: "trait", correct: "a distinguishing quality or characteristic", distract: ["flaw", "defect", "fault"] },
+        { word: "previous", correct: "existing or occurring before", distract: ["current", "subsequent", "later"] },
+        { word: "estimate", correct: "to roughly calculate or judge", distract: ["exact", "precise", "confirm"] },
+        { word: "colony", correct: "a group of organisms of the same kind living together", distract: ["individual", "loner", "hermit"] },
+        { word: "counterpart", correct: "a person or thing that corresponds to another", distract: ["opposite", "rival", "enemy"] },
+        { word: "aggressive", correct: "ready to attack or confront", distract: ["peaceful", "passive", "gentle"] },
+        { word: "prey", correct: "an animal hunted by another", distract: ["predator", "hunter", "stalker"] }
+    ];
+    function buildMCQDefinitions() {
+        let html = `<div class="quiz-grid"><div class="score-badge"><i class="fas fa-graduation-cap"></i> Definition Quiz (15 items)</div>`;
+        defQuestionsRaw.forEach((q, idx) => {
+            let opts = [q.correct, ...q.distract].sort(() => Math.random() - 0.5);
+            html += `<div class="mcq-card" data-word="${q.word}" data-correct="${q.correct}">
+                        <div class="question-text">❓ What does "<strong>${q.word}</strong>" mean?</div>
+                        <div class="options" id="defOpts-${idx}">${opts.map(opt => `<div class="opt-btn" data-opt="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="defFb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+    function attachDefEvents() {
+        document.querySelectorAll('.mcq-card').forEach((card, idx) => {
+            const correctAns = card.dataset.correct;
+            const word = card.dataset.word;
+            const btns = card.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const isCorrect = (btn.dataset.opt === correctAns);
+                    playSound(isCorrect);
+                    const fb = document.getElementById(`defFb-${idx}`);
+                    const info = vocabData[word];
+                    fb.style.display = "block";
+                    if (isCorrect) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct!<br>📖 ${correctAns}<br>🇻🇳 ${info.vi} &nbsp;🔈 ${info.ipa}<br>🔁 Synonyms: ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ Correct: "${correctAns}"<br>🇻🇳 ${info.vi} &nbsp;🔈 ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ===================== 2) MCQ CLOZE (10 sentences) =====================
+    const clozeItems = [
+        { text: "The ancient Greeks believed that gods were __________ beings.", correct: "immortal", options: ["mortal", "temporary", "finite", "immortal"] },
+        { text: "Scientists are researching ways to slow down the __________ process.", correct: "aging", options: ["aging", "youth", "growth", "decline"] },
+        { text: "Her doctoral __________ examined climate change impacts.", correct: "thesis", options: ["thesis", "essay", "summary", "abstract"] },
+        { text: "The explorer managed to __________ the dangerous currents.", correct: "defy", options: ["defy", "obey", "follow", "surrender"] },
+        { text: "Climbing Mount Everest is an incredible __________.", correct: "feat", options: ["feat", "failure", "accident", "mistake"] },
+        { text: "This species of bird is extremely __________ in this region.", correct: "rare", options: ["rare", "common", "abundant", "plentiful"] },
+        { text: "She devoted her __________ life to scientific research.", correct: "entire", options: ["entire", "partial", "brief", "short"] },
+        { text: "Without proper maintenance, the building will __________ over time.", correct: "deteriorate", options: ["deteriorate", "improve", "strengthen", "repair"] },
+        { text: "Patience is a valuable __________ for a teacher.", correct: "trait", options: ["trait", "flaw", "defect", "weakness"] },
+        { text: "The __________ experiment yielded different results.", correct: "previous", options: ["previous", "subsequent", "following", "later"] }
+    ];
+    function buildMCQCloze() {
+        let html = `<div><div class="score-badge"><i class="fas fa-edit"></i> Multiple-choice Cloze (Academic)</div>`;
+        clozeItems.forEach((item, idx) => {
+            let optsShuff = shuffleArray([...item.options]);
+            html += `<div class="cloze-item" data-correct="${item.correct}" data-idx="${idx}">
+                        <div class="cloze-sentence">${idx+1}. ${item.text.replace("__________", "___________")}</div>
+                        <div class="cloze-options" id="clozeOpts-${idx}">${optsShuff.map(opt => `<div class="opt-btn" data-choice="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="clozeFb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+    function attachClozeEvents() {
+        document.querySelectorAll('.cloze-item').forEach(item => {
+            const correct = item.dataset.correct;
+            const idx = item.dataset.idx;
+            const btns = item.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const isCor = (btn.dataset.choice === correct);
+                    playSound(isCor);
+                    const fb = document.getElementById(`clozeFb-${idx}`);
+                    const info = vocabData[correct];
+                    fb.style.display = "block";
+                    if (isCor) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct! "${correct}" fits perfectly.<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ The correct word is "${correct}".<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ===================== 3) MATCHING (10 words, random order) =====================
+    const matchingRaw = [
+        { word: "immortal", def: "Living forever; never dying" },
+        { word: "defy", def: "To openly resist or challenge" },
+        { word: "feat", def: "An impressive achievement" },
+        { word: "rare", def: "Not occurring very often" },
+        { word: "deteriorate", def: "To become progressively worse" },
+        { word: "trait", def: "A distinguishing quality" },
+        { word: "estimate", def: "To roughly calculate or judge" },
+        { word: "colony", def: "A group of organisms living together" },
+        { word: "counterpart", def: "A person or thing corresponding to another" },
+        { word: "prey", def: "An animal hunted by another" }
+    ];
+    function buildMatching() {
+        const shuffledPairs = shuffleArray([...matchingRaw]);
+        const wordBankOrder = shuffleArray(shuffledPairs.map(p => p.word));
+        let wordBankHtml = `<div class="sticky-wordbank" id="matchingWordBank">${wordBankOrder.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let questionsHtml = `<div><div class="score-badge"><i class="fas fa-handshake"></i> Drag the correct term</div>`;
+        shuffledPairs.forEach((pair, idx) => {
+            questionsHtml += `<div class="match-row" data-expected="${pair.word}" data-matched="false">
+                                <div class="def-text">📌 ${pair.def}</div>
+                                <div class="drop-zone" data-expected="${pair.word}">⬅️ Drop word here</div>
+                              </div>`;
+        });
+        questionsHtml += `</div>`;
+        return { wordBankHtml, questionsHtml };
+    }
+    function initMatching() {
+        const bank = document.querySelector('#matchingWordBank');
+        if (!bank) return;
+        const draggables = bank.querySelectorAll('.drag-word');
+        const dropZones = document.querySelectorAll('.match-row .drop-zone');
+        function dragStart(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                const dragged = e.dataTransfer.getData("text/plain");
+                const expected = zone.dataset.expected;
+                const row = zone.closest('.match-row');
+                if (row.dataset.matched === "true") { playSound(false); return; }
+                if (dragged === expected) {
+                    playSound(true);
+                    zone.innerHTML = `<i class="fas fa-check-circle"></i> ${dragged} ✔️`;
+                    zone.classList.add('correct-dropped');
+                    row.dataset.matched = "true";
+                    const source = document.querySelector(`#matchingWordBank .drag-word[data-word="${dragged}"]`);
+                    if (source) source.style.display = 'none';
+                    const info = vocabData[dragged];
+                    if (info) {
+                        const expl = document.createElement('div');
+                        expl.className = "explain-mini";
+                        expl.innerHTML = `✨ ${info.vi} | ${info.ipa} | 🔁 ${info.synonyms}`;
+                        row.appendChild(expl);
+                    }
+                } else { playSound(false); zone.style.backgroundColor = "#ffe0db"; setTimeout(() => zone.style.backgroundColor = "", 400); }
+            });
+        });
+    }
+
+    // ===================== 4) COMPLETION SETS (4 sets, each 10 words) =====================
+    // Using all 18 words across sets; each set uses 10 distinct words, some repetition across sets allowed.
+    const completionSetsData = [
+        { // Set 1
+            words: ["immortal", "aging", "thesis", "defy", "feat", "rare", "entire", "deteriorate", "trait", "previous"],
+            sentences: [
+                "Greek mythology describes gods as __________ beings who never die.",
+                "The __________ population requires new healthcare solutions.",
+                "Her doctoral __________ explored renewable energy systems.",
+                "The mountaineer managed to __________ the extreme weather.",
+                "Completing the marathon was a remarkable __________.",
+                "Such a __________ species is protected by law.",
+                "She spent her __________ career advocating for human rights.",
+                "Without conservation, the building will __________ rapidly.",
+                "Kindness is a fundamental __________ of her personality.",
+                "The __________ study failed to consider demographic changes."
+            ],
+            translations: [
+                "Thần thoại Hy Lạp mô tả các vị thần là những sinh vật bất tử không bao giờ chết.",
+                "Dân số già hóa đòi hỏi các giải pháp chăm sóc sức khỏe mới.",
+                "Luận án tiến sĩ của cô ấy khám phá các hệ thống năng lượng tái tạo.",
+                "Người leo núi đã thách thức thời tiết khắc nghiệt.",
+                "Hoàn thành cuộc chạy marathon là một kỳ tích đáng chú ý.",
+                "Một loài hiếm như vậy được pháp luật bảo vệ.",
+                "Cô ấy đã dành toàn bộ sự nghiệp của mình để ủng hộ nhân quyền.",
+                "Nếu không được bảo tồn, tòa nhà sẽ xuống cấp nhanh chóng.",
+                "Lòng tốt là một đặc điểm cơ bản trong tính cách của cô ấy.",
+                "Nghiên cứu trước đó đã không xem xét những thay đổi nhân khẩu học."
+            ]
+        },
+        { // Set 2
+            words: ["estimate", "colony", "counterpart", "aggressive", "harsh", "typical", "prey", "clue", "immortal", "aging"],
+            sentences: [
+                "Economists __________ inflation to rise by 2% next year.",
+                "An ant __________ can consist of millions of individuals.",
+                "The female lion was larger than her male __________.",
+                "His __________ behavior alienated his colleagues.",
+                "The desert climate is extremely __________ with little rainfall.",
+                "A __________ workday lasts from 9 to 5.",
+                "Eagles often spot their __________ from great heights.",
+                "Detectives searched for any __________ that could solve the case.",
+                "The hero in the legend was considered __________.",
+                "Advances in medicine aim to slow the __________ process."
+            ],
+            translations: [
+                "Các nhà kinh tế ước tính lạm phát sẽ tăng 2% vào năm tới.",
+                "Một đàn kiến có thể bao gồm hàng triệu cá thể.",
+                "Sư tử cái lớn hơn con đực cùng loài của nó.",
+                "Hành vi hung hăng của anh ấy đã xa lánh đồng nghiệp.",
+                "Khí hậu sa mạc cực kỳ khắc nghiệt với lượng mưa ít.",
+                "Một ngày làm việc điển hình kéo dài từ 9 giờ sáng đến 5 giờ chiều.",
+                "Đại bàng thường phát hiện con mồi từ độ cao lớn.",
+                "Các thám tử tìm kiếm bất kỳ manh mối nào có thể giải quyết vụ án.",
+                "Anh hùng trong truyền thuyết được coi là bất tử.",
+                "Những tiến bộ trong y học nhằm làm chậm quá trình lão hóa."
+            ]
+        },
+        { // Set 3
+            words: ["thesis", "defy", "feat", "rare", "entire", "deteriorate", "trait", "previous", "estimate", "colony"],
+            sentences: [
+                "His central __________ challenged established theories.",
+                "The rebels continue to __________ government authority.",
+                "Reaching the summit was a remarkable __________.",
+                "This mineral is extremely __________ in its pure form.",
+                "The __________ village was evacuated due to flooding.",
+                "Relations between the two countries continued to __________.",
+                "Curiosity is a common __________ among scientists.",
+                "Her __________ job experience made her a strong candidate.",
+                "We __________ the total cost at approximately $50,000.",
+                "A penguin __________ thrives in the Antarctic climate."
+            ],
+            translations: [
+                "Luận điểm trung tâm của ông đã thách thức các lý thuyết đã được thiết lập.",
+                "Những người nổi dậy tiếp tục thách thức chính quyền.",
+                "Đến được đỉnh núi là một kỳ tích đáng chú ý.",
+                "Khoáng chất này cực kỳ hiếm ở dạng tinh khiết.",
+                "Toàn bộ ngôi làng đã được sơ tán do lũ lụt.",
+                "Quan hệ giữa hai nước tiếp tục xấu đi.",
+                "Tính tò mò là một đặc điểm phổ biến của các nhà khoa học.",
+                "Kinh nghiệm làm việc trước đây của cô ấy đã khiến cô ấy trở thành ứng cử viên mạnh.",
+                "Chúng tôi ước tính tổng chi phí khoảng 50.000 đô la.",
+                "Một đàn chim cánh cụt phát triển mạnh trong khí hậu Nam Cực."
+            ]
+        },
+        { // Set 4
+            words: ["counterpart", "aggressive", "harsh", "typical", "prey", "clue", "immortal", "aging", "thesis", "defy"],
+            sentences: [
+                "The European __________ of the species faces different threats.",
+                "An __________ marketing campaign boosted sales dramatically.",
+                "The judge imposed a __________ sentence on the offender.",
+                "Her __________ response was to remain silent.",
+                "Spiders weave webs to capture their __________.",
+                "The inscription provided a valuable __________ to the tomb's location.",
+                "The pharaoh believed he would become __________ in the afterlife.",
+                "The __________ population is growing faster than younger groups.",
+                "Her doctoral __________ focused on medieval literature.",
+                "The athletes __________ conventional training methods."
+            ],
+            translations: [
+                "Đối tác châu Âu của loài này phải đối mặt với các mối đe dọa khác nhau.",
+                "Một chiến dịch tiếp thị hung hăng đã thúc đẩy doanh số đáng kể.",
+                "Thẩm phán đã tuyên một bản án khắc nghiệt đối với người vi phạm.",
+                "Phản ứng điển hình của cô ấy là giữ im lặng.",
+                "Nhện dệt mạng để bắt con mồi của chúng.",
+                "Dòng chữ cung cấp một manh mối quý giá về vị trí của ngôi mộ.",
+                "Pharaoh tin rằng mình sẽ trở nên bất tử ở thế giới bên kia.",
+                "Dân số già hóa đang tăng nhanh hơn các nhóm trẻ hơn.",
+                "Luận án tiến sĩ của cô ấy tập trung vào văn học thời trung cổ.",
+                "Các vận động viên đã thách thức các phương pháp huấn luyện thông thường."
+            ]
+        }
+    ];
+
+    function buildCompletion(setIdx) {
+        const set = completionSetsData[setIdx];
+        const pairs = set.sentences.map((sent, i) => ({ sentence: sent, correctWord: set.words[i], translation: set.translations[i] }));
+        const shuffledPairs = shuffleArray([...pairs]);
+        const shuffledBank = shuffleArray([...set.words]);
+        let wordBankHtml = `<div class="sticky-wordbank" id="compBank-${setIdx}">${shuffledBank.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let scoreHtml = `<div class="score-badge" id="compScore-${setIdx}"><i class="fas fa-chart-line"></i> Score: 0 / ${set.words.length}</div>`;
+        let sentencesHtml = `<div>${scoreHtml}`;
+        shuffledPairs.forEach((pair, idx) => {
+            sentencesHtml += `<div class="completion-sentence" data-correctword="${pair.correctWord}" data-completed="false" data-translation="${pair.translation}">
+                                <div class="sentence-text">${idx+1}. ${pair.sentence.replace("__________", "___________")}</div>
+                                <div class="drop-zone" data-expected="${pair.correctWord}">⬅️ Drag correct word</div>
+                              </div>`;
+        });
+        sentencesHtml += `</div>`;
+        return { wordBankHtml, sentencesHtml, setSize: set.words.length };
+    }
+
+    function initCompletionDrag(setIdx, total) {
+        const bankDiv = document.getElementById(`compBank-${setIdx}`);
+        if (!bankDiv) return;
+        const draggables = bankDiv.querySelectorAll('.drag-word');
+        const sentences = document.querySelectorAll(`#completionArea-${setIdx} .completion-sentence`);
+        let score = 0;
+        const scoreSpan = document.getElementById(`compScore-${setIdx}`);
+        function updateScore() { if (scoreSpan) scoreSpan.innerHTML = `<i class="fas fa-chart-line"></i> Score: ${score} / ${total}`; }
+        function dragStart(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        sentences.forEach(sentence => {
+            const dropZone = sentence.querySelector('.drop-zone');
+            const expected = dropZone.dataset.expected;
+            dropZone.addEventListener('dragover', e => e.preventDefault());
+            dropZone.addEventListener('drop', e => {
+                e.preventDefault();
+                if (sentence.dataset.completed === "true") { playSound(false); return; }
+                const dragged = e.dataTransfer.getData("text/plain");
+                const sourceElem = bankDiv.querySelector(`.drag-word[data-word="${dragged}"]`);
+                if (!sourceElem || sourceElem.style.display === 'none') { playSound(false); return; }
+                if (dragged === expected) {
+                    playSound(true);
+                    dropZone.innerHTML = `<i class="fas fa-check-circle"></i> ${dragged} ✔️`;
+                    dropZone.classList.add('correct-dropped');
+                    sentence.dataset.completed = "true";
+                    sourceElem.style.display = 'none';
+                    score++;
+                    updateScore();
+                    const info = vocabData[dragged];
+                    const translation = sentence.dataset.translation;
+                    let explDiv = sentence.querySelector('.explain-comp');
+                    if (!explDiv) {
+                        explDiv = document.createElement('div');
+                        explDiv.className = "explain-mini explain-comp";
+                        sentence.appendChild(explDiv);
+                    }
+                    if (info) {
+                        explDiv.innerHTML = `📖 ${info.vi} | 🔈 ${info.ipa} | 🔁 ${info.synonyms}<br>🇻🇳 Dịch: ${translation}`;
+                    } else {
+                        explDiv.innerHTML = `🇻🇳 Dịch: ${translation}`;
+                    }
+                } else {
+                    playSound(false);
+                    dropZone.style.backgroundColor = "#ffddcc";
+                    setTimeout(() => dropZone.style.backgroundColor = "", 400);
+                }
+            });
+        });
+    }
+
+    // ===================== RENDER & TAB SWITCH =====================
+    const container = document.getElementById('mainContainer');
+    let currentTab = "mcqDef";
+
+    function renderAll() {
+        const comp1 = buildCompletion(0), comp2 = buildCompletion(1), comp3 = buildCompletion(2), comp4 = buildCompletion(3);
+        container.innerHTML = `
+            <div id="mcqDefPane" class="section-pane">${buildMCQDefinitions()}</div>
+            <div id="mcqClozePane" class="section-pane">${buildMCQCloze()}</div>
+            <div id="matchingPane" class="section-pane">${buildMatching().wordBankHtml + buildMatching().questionsHtml}</div>
+            <div id="comp1Pane" class="section-pane"><div id="completionArea-0">${comp1.wordBankHtml + comp1.sentencesHtml}</div></div>
+            <div id="comp2Pane" class="section-pane"><div id="completionArea-1">${comp2.wordBankHtml + comp2.sentencesHtml}</div></div>
+            <div id="comp3Pane" class="section-pane"><div id="completionArea-2">${comp3.wordBankHtml + comp3.sentencesHtml}</div></div>
+            <div id="comp4Pane" class="section-pane"><div id="completionArea-3">${comp4.wordBankHtml + comp4.sentencesHtml}</div></div>
+        `;
+        attachDefEvents();
+        attachClozeEvents();
+        initMatching();
+        initCompletionDrag(0, completionSetsData[0].words.length);
+        initCompletionDrag(1, completionSetsData[1].words.length);
+        initCompletionDrag(2, completionSetsData[2].words.length);
+        initCompletionDrag(3, completionSetsData[3].words.length);
+        showPane(currentTab);
+    }
+
+    function showPane(tabId) {
+        document.querySelectorAll('.section-pane').forEach(p => p.classList.remove('active-pane'));
+        document.getElementById(`${tabId}Pane`).classList.add('active-pane');
+        document.querySelectorAll('.tab-icon').forEach(icon => {
+            if (icon.dataset.tab === tabId) icon.classList.add('active');
+            else icon.classList.remove('active');
+        });
+        currentTab = tabId;
+    }
+
+    document.querySelectorAll('.tab-icon').forEach(icon => {
+        icon.addEventListener('click', () => showPane(icon.dataset.tab));
+    });
+    renderAll();
+</script>
+</body>
+</html>
